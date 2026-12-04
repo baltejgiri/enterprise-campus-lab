@@ -68,7 +68,8 @@ Rule: take today's host count, add 30–50% for growth, round up to a power of t
 - [ ] Plan a second FortiCare account for FGT-BR.
 
 ### Step 0.8. Diagrams
-- [ ] Layer 2 diagram: VLANs, trunks, the port-channel, MST roots, and your guess at which ports block in each instance.
+- [x] Reference diagrams: [docs/diagrams.md](../docs/diagrams.md) (physical, HQ Layer 2, routing domains).
+- [ ] Your own Layer 2 diagram: add your guess at which ports block in each MST instance, then compare with the lab in Phase 1.
 - [ ] Layer 3 diagram: subnets, gateways, OSPF areas, Transit-LAN, BGP sessions, tunnels, loopbacks.
 
 **Done when:** the address plan, NetBox, the port table and both diagrams agree with each other.

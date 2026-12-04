@@ -15,7 +15,95 @@ The workbook has **tasks and checks only, no configurations**. You work out ever
 - **Branch 2:** a Cisco router with GRE over IPsec, EIGRP, redistribution and VRF-lite.
 - **Extras outside EVE-NG:** a Catalyst 8000v in Cisco CML for NETCONF/RESTCONF, and a Catalyst 9800-CL wireless controller.
 
-Design details, addressing and node roles: [docs/design.md](docs/design.md).
+```mermaid
+flowchart TB
+    subgraph NET["Simulated internet"]
+        direction LR
+        ISP1["ISP1"]
+        ISP2["ISP2"]
+        ILAN(["Internet-LAN"])
+        INETSRV["INET-SRV"]
+        REMOTEPC["REMOTE-PC"]
+    end
+
+    subgraph EDGE["HQ edge"]
+        direction LR
+        EDGE1["EDGE-R1"]
+        EDGE2["EDGE-R2"]
+        TLAN(["Transit-LAN /29"])
+        FGT["FGT-HQ<br/>FortiGate"]
+        DMZ["SRV-DMZ<br/>VLAN 40 DMZ"]
+    end
+
+    subgraph HQ["HQ campus"]
+        direction TB
+        CORE1["CORE-SW1<br/>L3 core"]
+        CORE2["CORE-SW2<br/>L3 core"]
+        SRVINT["SRV-INT<br/>services, VLAN 30"]
+        ACC1["ACC-SW1"]
+        ACC2["ACC-SW2"]
+        PC1["PC1<br/>VLAN 10"]
+        PC2["PC2<br/>VLAN 20"]
+        CL1["Client-1<br/>VLAN 99"]
+        PC3["PC3<br/>VLAN 10"]
+        PC4["PC4<br/>VLAN 20"]
+    end
+
+    subgraph BR1["Branch 1"]
+        direction TB
+        NATR["NAT-R<br/>carrier NAT"]
+        FGTBR["FGT-BR<br/>FortiGate"]
+        PC5["PC5"]
+    end
+
+    subgraph BR2["Branch 2"]
+        direction TB
+        BR2R["BR2-R<br/>VRF CORP / GUEST"]
+        BR2SW["BR2-SW"]
+        PC6["PC6<br/>CORP"]
+        PC7["PC7<br/>GUEST"]
+    end
+
+    ISP1 ---|"Gi0/1 - Gi0/1"| ISP2
+    ISP1 ---|"Gi0/2"| ILAN
+    ILAN --- INETSRV
+    ILAN --- REMOTEPC
+
+    ISP1 ---|"Gi0/0 - Gi0/0"| EDGE1
+    ISP2 ---|"Gi0/0 - Gi0/0"| EDGE2
+    EDGE1 ---|"Gi0/2 - Gi0/2"| EDGE2
+    EDGE1 ---|"Gi0/1"| TLAN
+    EDGE2 ---|"Gi0/1"| TLAN
+    TLAN ---|"port1"| FGT
+    FGT ---|"port3"| DMZ
+
+    FGT ---|"port2 - Gi0/0<br/>10.255.10.0/30"| CORE1
+    CORE1 ===|"Po1 LACP<br/>Gi0/1 + Gi0/2"| CORE2
+    CORE1 ---|"Gi1/1"| SRVINT
+    CORE1 ---|"Gi0/3 - Gi0/0"| ACC1
+    CORE2 ---|"Gi0/3 - Gi0/1"| ACC1
+    CORE1 ---|"Gi1/0 - Gi0/0"| ACC2
+    CORE2 ---|"Gi1/0 - Gi0/1"| ACC2
+    ACC1 ---|"Gi0/2"| PC1
+    ACC1 ---|"Gi0/3"| PC2
+    ACC1 ---|"Gi1/0"| CL1
+    ACC2 ---|"Gi0/2"| PC3
+    ACC2 ---|"Gi0/3"| PC4
+
+    ISP2 ---|"Gi0/2 - Gi0/0"| NATR
+    NATR ---|"Gi0/1 - port1"| FGTBR
+    FGTBR ---|"port2"| PC5
+
+    ISP1 ---|"Gi0/3 - Gi0/0"| BR2R
+    BR2R ---|"Gi0/1 - Gi0/0<br/>trunk"| BR2SW
+    BR2SW ---|"Gi0/1"| PC6
+    BR2SW ---|"Gi0/2"| PC7
+
+    FGTBR -. "IPsec, NAT-T" .- FGT
+    BR2R -. "GRE over IPsec" .- EDGE1
+```
+
+More views (HQ Layer 2 with VLANs, MST and HSRP, and the routing domains) are in [docs/diagrams.md](docs/diagrams.md). Design details, addressing and node roles: [docs/design.md](docs/design.md).
 
 ## Workbook
 
@@ -34,7 +122,7 @@ Design details, addressing and node roles: [docs/design.md](docs/design.md).
 | 10 | [NOC drills and interview prep](workbook/10-noc-drills.md) | Fault drills, log analysis, final test plan, portfolio | |
 | – | [Theory only](workbook/11-theory-only.md) | SD-WAN, SD-Access, LISP/VXLAN, FortiGate HA and security profiles | |
 
-Blueprint mapping: [docs/blueprint-coverage.md](docs/blueprint-coverage.md).
+Blueprint mapping: [docs/blueprint-coverage.md](docs/blueprint-coverage.md). Diagrams: [docs/diagrams.md](docs/diagrams.md).
 
 ## How to use it
 
