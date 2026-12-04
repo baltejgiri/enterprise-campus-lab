@@ -1,6 +1,6 @@
-# Network diagrams
+# Network diagrams (text versions)
 
-Three views of the same network. They're written in Mermaid, so GitHub draws them and you can edit them as text. Interface names match the EVE-NG lab cabling.
+The main diagrams are the draw.io file and its PDF/PNG exports in [../diagrams/](../diagrams/). These Mermaid versions are quick text copies of the same three views. Interface names match the EVE-NG lab cabling.
 
 Addressing and roles are in [design.md](design.md).
 
