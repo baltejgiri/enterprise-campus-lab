@@ -8,6 +8,8 @@ Status: Steps 1.1–1.5 were built and checked on 2026-12-04. MST is next.
 ---
 
 ### Step 1.1. Baseline every switch
+Plan it first in [planning/baseline-config-planner.xlsx](../planning/baseline-config-planner.xlsx): write every command and its verify command before you touch the CLI, then track each switch.
+
 - [ ] Hostname, no DNS lookup, login banner.
 - [ ] Local admin user, enable secret, SSH version 2 only (tested from Client-1 in Phase 3).
 - [ ] Check: the prompt shows the right name and Telnet is refused.

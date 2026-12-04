@@ -36,15 +36,16 @@ All diagrams (physical, HQ Layer 2, routing) are in [diagrams/](diagrams/): the 
 | 10 | [NOC drills and interview prep](workbook/10-noc-drills.md) | Fault drills, log analysis, final test plan, portfolio | |
 | – | [Theory only](workbook/11-theory-only.md) | SD-WAN, SD-Access, LISP/VXLAN, FortiGate HA and security profiles | |
 
-Blueprint mapping: [docs/blueprint-coverage.md](docs/blueprint-coverage.md). Diagrams: [diagrams/](diagrams/).
+Blueprint mapping: [docs/blueprint-coverage.md](docs/blueprint-coverage.md). Diagrams: [diagrams/](diagrams/). Planning sheets (write your commands before touching the CLI): [planning/](planning/).
 
 ## How to use it
 
 1. Work through the phases in order. Each step ends with checks: don't move on until they pass.
 2. Tick boxes as you go and commit often, so the history shows the build.
-3. Every "break it" task is a troubleshooting rep. Write it up with [journal/TICKET-TEMPLATE.md](journal/TICKET-TEMPLATE.md).
-4. Keep NetBox (or your source of truth) in step with the lab.
-5. Never commit passwords, keys or tokens.
+3. Before each build step, plan the commands in a sheet from [planning/](planning/) (starting with the [baseline config planner](planning/baseline-config-planner.xlsx)).
+4. Every "break it" task is a troubleshooting rep. Write it up with [journal/TICKET-TEMPLATE.md](journal/TICKET-TEMPLATE.md).
+5. Keep NetBox (or your source of truth) in step with the lab.
+6. Never commit passwords, keys or tokens.
 
 ## What you need
 
