@@ -51,7 +51,7 @@
 - [ ] Explore: hairpin. Can PC1 reach the DMZ service on its public address? What does it take?
 
 ### Step 4.9. Multi-area OSPF
-- [ ] Move the campus (both cores, VLAN 900, CORE-SW1 ↔ FGT port2) into area 10. FGT-HQ becomes the ABR between area 10 and area 0.
+- [ ] Move the campus (both cores, VLAN 900, both FortiGate uplinks) into area 10. FGT-HQ becomes the ABR between area 10 and area 0.
 - [ ] Summarise HQ as 10.10.0.0/16 on the ABR toward area 0.
 - [ ] Check: the edge routers see one summary instead of each VLAN. Name the LSA types you see in each area.
 - [ ] Make area 10 stub, then totally stubby. What disappears from the cores' tables each time?

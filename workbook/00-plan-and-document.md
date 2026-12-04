@@ -58,12 +58,14 @@ Rule: take today's host count, add 30–50% for growth, round up to a power of t
 - [ ] Management: VLAN 99, SSH only.
 - [ ] Routing: OSPF area 0 in the campus, user SVIs passive.
 - [ ] DHCP: central server on SRV-INT plus relay on the cores.
-- [ ] High availability: list every single point of failure in this design (hint: there's only one FortiGate and only one core has a FortiGate link).
+- [ ] High availability: list every single point of failure left in this design (hint: there's only one FortiGate). What would an FGCP HA pair add?
 
 ### Step 0.7. FortiGate licence check
-- [ ] Start FGT-HQ and read its licence limits with the VM licence debug command. Write down the maximum interfaces, policies and routes.
-- [ ] Confirm the 3-port design (port1 WAN, port2 CORE-SW1, port3 DMZ) fits.
-- [ ] Find out whether an IPsec tunnel interface or a loopback counts against the interface limit.
+- [x] Start FGT-HQ and read its licence with the VM licence debug command (2026-12-04: EVAL, 1 CPU, 2048 MB, 2 VDOMs).
+- [x] Interface test: port1–port5 all took addresses with no licence error, so the 4-port design (port1 WAN, port2 CORE-SW1, port3 CORE-SW2, port4 DMZ) fits.
+- [ ] Test the policy cap: create test policies until one is refused (or you reach 5), then delete them.
+- [ ] Test the route cap the same way with static routes.
+- [ ] Remove the default `fortilink` interface or note that 10.255.1.0/24 is taken.
 - [ ] Draft a policy budget across all phases (inside → internet, inside → DMZ, internet → DMZ via VIP, branch VPN). Decide what you'll retire when the limit bites.
 - [ ] Plan a second FortiCare account for FGT-BR.
 

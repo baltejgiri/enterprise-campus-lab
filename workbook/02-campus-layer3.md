@@ -25,10 +25,10 @@
 - [ ] A loopback on each core for the router ID.
 - [ ] VLAN 900 SVI on both cores, using 10.255.10.8/30.
 - [ ] CORE-SW1 Gi0/0: routed port, 10.255.10.2/30 toward the FortiGate, shut until Phase 3.
-- [ ] CORE-SW2 Gi0/0: shut and parked (FortiGate interface limit).
+- [ ] CORE-SW2 Gi0/0: routed port, 10.255.10.6/30 toward the FortiGate, shut until Phase 3.
 
 ### Step 2.4. OSPFv2, area 0
-- [ ] OSPF on the loopbacks, VLAN 900 and CORE-SW1's FortiGate link.
+- [ ] OSPF on the loopbacks, VLAN 900 and both cores' FortiGate links.
 - [ ] User SVIs (10, 20, 30, 99) advertised but passive.
 - [ ] Point-to-point network type on VLAN 900 and the /30.
 - [ ] Check: the cores are FULL over VLAN 900 and each has the other's loopback.

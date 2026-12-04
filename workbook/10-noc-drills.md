@@ -46,6 +46,7 @@ Each line is a symptom, as a user would report it. Don't look at the config firs
 | PC1 → SRV-INT on any other port | denied, ACL counter rises | |
 | CORE-SW1 reload | gateway fails over, time recorded | |
 | One Po1 member down | no outage | |
+| One FortiGate uplink down | OSPF moves traffic to the other core, sessions survive | |
 | MST roots | match HSRP active | |
 | PC1 → INET-SRV | works with NAT, logged | |
 | REMOTE-PC → SRV-DMZ service via VIP | works, nothing else reachable | |

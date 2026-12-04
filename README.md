@@ -10,7 +10,7 @@ The workbook has **tasks and checks only, no configurations**. You work out ever
 ## Topology at a glance
 
 - **HQ campus:** Layer 3 collapsed core (two cores, HSRP gateways, MST, OSPF), two Layer 2 access switches, a services server and an admin host.
-- **Edge:** a FortiGate (internet, DMZ, branch VPN) and two edge routers running eBGP to two ISPs.
+- **Edge:** a FortiGate (internet, DMZ, branch VPN) with a routed uplink to each core, and two edge routers running eBGP to two ISPs.
 - **Branch 1:** a FortiGate behind carrier NAT, route-based IPsec to HQ.
 - **Branch 2:** a Cisco router with GRE over IPsec, EIGRP, redistribution and VRF-lite.
 - **Extras outside EVE-NG:** a Catalyst 8000v in Cisco CML for NETCONF/RESTCONF, and a Catalyst 9800-CL wireless controller.
@@ -52,4 +52,4 @@ Blueprint mapping: [docs/blueprint-coverage.md](docs/blueprint-coverage.md). Dia
 - Images: Cisco IOSv and IOSv-L2, FortiGate VM (free permanent trial, one per FortiCare account, so two accounts for two FortiGates), VPCS, a small Linux image for servers and the admin host.
 - Optional: Cisco CML for a Catalyst 8000v, and a Catalyst 9800-CL VM.
 
-The FortiGate trial limits interfaces, policies and routes. The design is built around that, see [docs/design.md](docs/design.md#fortigate-permanent-trial-limits).
+The FortiGate trial caps CPU and RAM, and may cap policies and routes. Interfaces tested fine up to five. Details in [docs/design.md](docs/design.md#fortigate-permanent-trial-limits).
