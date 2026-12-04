@@ -1,0 +1,101 @@
+# Design: Kestrel Ridge Logistics (KRL)
+
+KRL is a fictional logistics company with a headquarters and two branches. Everything in this lab is built for it, so the documentation reads like a real customer network.
+
+## Design decisions
+
+| Decision | Choice | Why |
+|---|---|---|
+| Campus design | Layer 3 collapsed core: two cores with HSRP gateways, Layer 2 access switches | Matches production campuses and ENCOR. The FortiGate handles north-south traffic only |
+| Spanning tree | MST, region `KRL-HQ`, revision 1 | The design that scales, and an ENCOR favourite |
+| Gateway redundancy | HSRP version 2, active role split between the cores | Load sharing that lines up with the MST roots |
+| Inside routing | OSPF (area 0 first, multi-area in Phase 4) | ENCOR's core IGP, and the FortiGate speaks it |
+| Internet | eBGP from two edge routers to two ISPs | ENCOR BGP path selection |
+| Branch 1 | FortiGate route-based IPsec, behind carrier NAT (NAT-T) | FCP IPsec and NOC tunnel troubleshooting |
+| Branch 2 | Cisco GRE over IPsec, EIGRP, redistribution, VRF-lite | ENCOR virtualization, EIGRP, redistribution |
+| FortiGate licence | Free permanent trial, design kept within its limits | No cost |
+| Services | One Linux server (SRV-INT): DHCP, RADIUS/TACACS+, syslog, NetFlow collector, TFTP backups | One realistic server instead of many nodes |
+| Admin host | Client-1 in the MGMT VLAN: browser, SSH, Python, Ansible | Management only from MGMT |
+| Model-driven automation | Catalyst 8000v in Cisco CML | IOSv has no NETCONF/RESTCONF |
+
+## FortiGate permanent-trial limits
+
+The permanent trial gives 1 vCPU, 2 GB RAM, low encryption, no FortiGuard updates, and only a few interfaces, firewall policies and routes (about 3 each). One trial per FortiCare account. Confirm the real numbers in Phase 0.
+
+- **FGT-HQ uses three ports:** port1 WAN (Transit-LAN to the edge routers), port2 INSIDE (routed /30 to CORE-SW1), port3 DMZ (SRV-DMZ). CORE-SW2 reaches the FortiGate through OSPF over the core-to-core VLAN 900.
+- Routes come from OSPF and BGP, not static routes.
+- Policies are budgeted per phase. One policy can list several source and destination interfaces. When a later phase needs a slot, retire an earlier test policy and write down what you removed.
+- FGT-BR needs its own trial on a second FortiCare account.
+- Not possible on the trial, studied from documentation and training only: SD-WAN, FGCP HA, security profiles (AV, IPS, web filter), ZTNA.
+
+## Addressing
+
+| Block | Use |
+|---|---|
+| 10.10.0.0/16 | HQ |
+| 10.20.0.0/16 | Branch 1 |
+| 10.30.0.0/16 | Branch 2 |
+| 10.255.0.0/16 | Infrastructure: point-to-point links, loopbacks, tunnels |
+| 203.0.113.0/24, 198.51.100.0/24 | "Public" internet side (documentation ranges) |
+| 2001:db8::/32 | IPv6 (documentation range): HQ 2001:db8:10::/48 |
+
+### HQ VLANs and gateways (HSRP version 2)
+
+| VLAN | Name | Subnet | Virtual IP | CORE-SW1 | CORE-SW2 | HSRP active and MST root |
+|---|---|---|---|---|---|---|
+| 10 | USERS | 10.10.0.0/24 | .1 | .2 | .3 | CORE-SW1 (MST 1) |
+| 20 | STAFF | 10.10.1.0/25 | .1 | .2 | .3 | CORE-SW2 (MST 2) |
+| 30 | SERVERS | 10.10.1.128/27 | .129 | .130 | .131 | CORE-SW2 (MST 2) |
+| 99 | MGMT | 10.10.1.160/27 | .161 | .162 | .163 | CORE-SW1 (MST 1) |
+| 40 | DMZ | 10.10.1.192/28 | on FGT-HQ port3 | – | – | – |
+| 900 | CORE-TRANSIT | 10.255.10.8/30 | – | .9 | .10 | cores only |
+| 998 | PARKING | none | – | – | – | unused ports |
+| 999 | NATIVE | none | – | – | – | trunk native VLAN, carries nothing |
+
+Access switch management: ACC-SW1 10.10.1.164, ACC-SW2 10.10.1.165, default gateway 10.10.1.161. Client-1 10.10.1.170.
+DHCP pools: USERS 10.10.0.50–250, STAFF 10.10.1.20–120.
+
+### Routed links
+
+| Link | Subnet | Addresses |
+|---|---|---|
+| FGT-HQ port2 ↔ CORE-SW1 Gi0/0 | 10.255.10.0/30 | FGT .1, CORE-SW1 .2 |
+| CORE-SW1 ↔ CORE-SW2 (VLAN 900 over Po1) | 10.255.10.8/30 | CORE-SW1 .9, CORE-SW2 .10 |
+| Transit-LAN (FGT-HQ port1, EDGE-R1, EDGE-R2) | a /29 you choose from 10.255.0.0/16 | |
+| Edge routers ↔ ISPs | /30s from the documentation ranges | |
+| Loopbacks | /32s from 10.255.255.0/24 | |
+
+## Trunks
+
+| Link | Allowed VLANs | Native |
+|---|---|---|
+| Core ↔ access | 10, 20, 99 | 999 |
+| Po1 core ↔ core (LACP) | 10, 20, 30, 99, 900 | 999 |
+
+## MST
+
+Region `KRL-HQ`, revision 1, on all four switches.
+
+| Instance | VLANs | Root primary | Root secondary |
+|---|---|---|---|
+| 0 (IST) | everything else | CORE-SW1 | CORE-SW2 |
+| 1 | 10, 99 | CORE-SW1 | CORE-SW2 |
+| 2 | 20, 30 | CORE-SW2 | CORE-SW1 |
+
+## Nodes
+
+| Node | Role |
+|---|---|
+| CORE-SW1, CORE-SW2 | Collapsed core: gateways (HSRP), OSPF, MST roots, ACLs, DHCP relay |
+| ACC-SW1, ACC-SW2 | Access: user ports, Layer 2 security, management SVI only |
+| FGT-HQ | HQ edge firewall: internet, DMZ, branch VPN |
+| EDGE-R1, EDGE-R2 | Internet edge routers: OSPF inside, eBGP to the ISPs |
+| ISP1, ISP2, INET-SRV, REMOTE-PC | Simulated internet |
+| NAT-R, FGT-BR, PC5 | Branch 1, behind carrier NAT |
+| BR2-R, BR2-SW, PC6, PC7 | Branch 2, Cisco only |
+| SRV-INT | Services server (VLAN 30) |
+| SRV-DMZ | Public-facing server behind the FortiGate |
+| Client-1 | Admin and automation host (VLAN 99) |
+| PC1–PC4 | HQ users (VPCS) |
+
+Outside EVE-NG: a Catalyst 8000v in Cisco CML (NETCONF/RESTCONF) and a Catalyst 9800-CL wireless controller VM.
