@@ -3,7 +3,7 @@
 **ENCOR:** 3.1 Layer 2: 802.1Q trunking (static and dynamic), EtherChannel (LACP, PAgP, static), RSTP and MST, Root Guard, BPDU Guard
 **Devices:** CORE-SW1, CORE-SW2, ACC-SW1, ACC-SW2
 
-Status: Steps 1.1–1.5 were built and checked on 2026-12-04. MST is next.
+Status: Steps 1.1–1.5 and the MST build (1.6) were checked on 2026-12-04. MST break-it exercises are next.
 
 ---
 
@@ -46,12 +46,12 @@ Plan it first in [planning/baseline-config-planner.xlsx](../planning/baseline-co
 ### Step 1.6. MST
 Plan it first in [planning/mst-planner.xlsx](../planning/mst-planner.xlsx): pick the priorities, predict every port role per instance, write your commands, and log the break-it experiments.
 
-- [ ] MST on all four switches with an identical region: name `KRL-HQ`, revision 1.
-- [ ] Instance 1 = VLANs 10, 99. Instance 2 = VLANs 20, 30. Everything else stays in instance 0.
-- [ ] CORE-SW1: primary root for instances 0 and 1, secondary for 2. CORE-SW2: primary for 2, secondary for 0 and 1.
-- [ ] Check: all four show the same region name, revision and mapping (compare the region digest).
-- [ ] Check: each instance's root is the switch you planned.
-- [ ] Check: on each access switch, which uplink forwards instance 1 and which forwards instance 2? Does it match your Phase 0 diagram?
+- [x] MST on all four switches with an identical region: name `KRL-HQ`, revision 1.
+- [x] Instance 1 = VLANs 10, 99. Instance 2 = VLANs 20, 30. Everything else stays in instance 0.
+- [x] CORE-SW1: primary root for instances 0 and 1, secondary for 2. CORE-SW2: primary for 2, secondary for 0 and 1.
+- [x] Check: all four show the same region name, revision and mapping (compare the region digest).
+- [x] Check: each instance's root is the switch you planned.
+- [x] Check: on each access switch, which uplink forwards instance 1 and which forwards instance 2? Does it match your Phase 0 diagram?
 - [ ] Break it: change the revision on ACC-SW2 only. What does ACC-SW2 see as its region and root now? Which ports are boundary ports? Put it back.
 - [ ] Break it: map VLAN 20 into instance 1 on one core only. What happens? Put it back.
 - [ ] Write down how MST differs from Rapid PVST+ (BPDUs per instance vs per VLAN, CPU load, interaction at a region boundary).
