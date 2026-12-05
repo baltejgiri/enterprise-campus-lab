@@ -42,7 +42,7 @@ Blueprint mapping: [docs/blueprint-coverage.md](docs/blueprint-coverage.md). Dia
 
 1. Work through the phases in order. Each step ends with checks: don't move on until they pass.
 2. Tick boxes as you go and commit often, so the history shows the build.
-3. Before each build step, plan the commands in a sheet from [planning/](planning/) (starting with the [baseline config planner](planning/baseline-config-planner.xlsx)).
+3. Before each build step, plan the commands in a sheet from [planning/](planning/) (the [baseline config planner](planning/baseline-config-planner.xlsx) for Step 1.1, the [MST planner](planning/mst-planner.xlsx) for Steps 1.6 and 1.7).
 4. Every "break it" task is a troubleshooting rep. Write it up with [journal/TICKET-TEMPLATE.md](journal/TICKET-TEMPLATE.md).
 5. Keep NetBox (or your source of truth) in step with the lab.
 6. Never commit passwords, keys or tokens.

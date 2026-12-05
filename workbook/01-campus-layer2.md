@@ -43,6 +43,8 @@ Plan it first in [planning/baseline-config-planner.xlsx](../planning/baseline-co
 - [x] Saved on all four.
 
 ### Step 1.6. MST
+Plan it first in [planning/mst-planner.xlsx](../planning/mst-planner.xlsx): pick the priorities, predict every port role per instance, write your commands, and log the break-it experiments.
+
 - [ ] MST on all four switches with an identical region: name `KRL-HQ`, revision 1.
 - [ ] Instance 1 = VLANs 10, 99. Instance 2 = VLANs 20, 30. Everything else stays in instance 0.
 - [ ] CORE-SW1: primary root for instances 0 and 1, secondary for 2. CORE-SW2: primary for 2, secondary for 0 and 1.
