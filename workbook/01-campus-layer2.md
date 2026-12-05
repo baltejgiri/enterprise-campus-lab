@@ -10,9 +10,10 @@ Status: Steps 1.1–1.5 were built and checked on 2026-12-04. MST is next.
 ### Step 1.1. Baseline every switch
 Plan it first in [planning/baseline-config-planner.xlsx](../planning/baseline-config-planner.xlsx): write every command and its verify command before you touch the CLI, then track each switch.
 
-- [ ] Hostname, no DNS lookup, login banner.
-- [ ] Local admin user, enable secret, SSH version 2 only (tested from Client-1 in Phase 3).
-- [ ] Check: the prompt shows the right name and Telnet is refused.
+- [x] Hostname, no DNS lookup, login banner.
+- [x] Local admin user, enable secret, SSH version 2 only (tested from Client-1 in Phase 3).
+- Note: the IOSv-L2 image has no `security passwords min-length`. Mark it N/A in the planner. Production Catalyst switches have it, and Phase 7 moves password policy to AAA.
+- [x] Check: the prompt shows the right name and Telnet is refused.
 
 ### Step 1.2. VLANs
 - [x] VLANs 10, 20, 30, 40, 99, 998, 999 with names on all four switches.
