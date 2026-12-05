@@ -26,7 +26,7 @@ Plan it first in [planning/baseline-config-planner.xlsx](../planning/baseline-co
 - [x] Bundle the two core-to-core links with LACP (Po1).
 - [x] Po1 is an explicit trunk: native 999, allowed 10, 20, 30, 99, 900.
 - [x] Check: Po1 is up and in use, both members bundled.
-- [ ] Test: shut one member link, confirm Po1 stays up and nothing drops, bring it back.
+- [x] Test: shut one member link, confirm Po1 stays up and nothing drops, bring it back.
 - [ ] Explore: what happens if one side is LACP active and the other passive? Both passive? One side PAgP? Write down each result, then restore.
 - [ ] Explore: change the load-balancing method and note which hash fields it uses.
 
