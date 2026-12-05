@@ -6,13 +6,13 @@
 ---
 
 ### Step 2.1. SVIs and HSRP (the gateways)
-- [ ] IP routing on both cores.
-- [ ] SVIs for VLANs 10, 20, 30, 99 on both cores, each core's own address from the design table.
-- [ ] HSRP version 2, one group per VLAN, virtual IP = first host.
-- [ ] Priority and preempt: CORE-SW1 active for 10 and 99, CORE-SW2 active for 20 and 30.
-- [ ] Authentication on every group.
-- [ ] No SVI for 40, 998 or 999.
-- [ ] Check: HSRP brief shows the planned active and standby per group, and the active switch matches that VLAN's MST root.
+- [x] IP routing on both cores.
+- [x] SVIs for VLANs 10, 20, 30, 99 on both cores, each core's own address from the design table.
+- [x] HSRP version 2, one group per VLAN, virtual IP = first host.
+- [x] Priority and preempt: CORE-SW1 active for 10 and 99, CORE-SW2 active for 20 and 30.
+- [x] Authentication on every group.
+- [x] No SVI for 40, 998 or 999.
+- [x] Check: HSRP brief shows the planned active and standby per group, and the active switch matches that VLAN's MST root.
 - [ ] Test: shut CORE-SW1's VLAN 10 SVI, confirm CORE-SW2 takes over, bring it back and confirm preempt.
 - [ ] Find the HSRP virtual MAC on a PC's ARP table. Work out the group number from it.
 
@@ -22,16 +22,16 @@
 - [ ] Put VLAN 20 back on HSRP.
 
 ### Step 2.3. Loopbacks and the core-to-core link
-- [ ] A loopback on each core for the router ID.
-- [ ] VLAN 900 SVI on both cores, using 10.255.10.8/30.
-- [ ] CORE-SW1 Gi0/0: routed port, 10.255.10.2/30 toward the FortiGate, shut until Phase 3.
-- [ ] CORE-SW2 Gi0/0: routed port, 10.255.10.6/30 toward the FortiGate, shut until Phase 3.
+- [x] A loopback on each core for the router ID.
+- [x] VLAN 900 SVI on both cores, using 10.255.10.8/30.
+- [x] CORE-SW1 Gi0/0: routed port, 10.255.10.2/30 toward the FortiGate, shut until Phase 3.
+- [x] CORE-SW2 Gi0/0: routed port, 10.255.10.6/30 toward the FortiGate, shut until Phase 3.
 
 ### Step 2.4. OSPFv2, area 0
-- [ ] OSPF on the loopbacks, VLAN 900 and both cores' FortiGate links.
-- [ ] User SVIs (10, 20, 30, 99) advertised but passive.
-- [ ] Point-to-point network type on VLAN 900 and the /30.
-- [ ] Check: the cores are FULL over VLAN 900 and each has the other's loopback.
+- [x] OSPF on the loopbacks, VLAN 900 and both cores' FortiGate links.
+- [x] User SVIs (10, 20, 30, 99) advertised but passive.
+- [x] Point-to-point network type on VLAN 900 and the /30.
+- [x] Check: the cores are FULL over VLAN 900 and each has the other's loopback.
 - [ ] Explore: set VLAN 900 back to broadcast. Watch DR/BDR election, compare the hello/dead timers and the LSAs. Put it back.
 - [ ] Break it: mismatch the hello timer, then the MTU, then the area. Note the neighbour state and log message each time.
 

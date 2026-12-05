@@ -68,7 +68,7 @@ DHCP pools: USERS 10.10.0.50–250, STAFF 10.10.1.20–120.
 | CORE-SW1 ↔ CORE-SW2 (VLAN 900 over Po1) | 10.255.10.8/30 | CORE-SW1 .9, CORE-SW2 .10 |
 | Transit-LAN (FGT-HQ port1, EDGE-R1, EDGE-R2) | a /29 you choose from 10.255.0.0/16 | |
 | Edge routers ↔ ISPs | /30s from the documentation ranges | |
-| Loopbacks | /32s from 10.255.255.0/24 | |
+| Loopbacks | /32s from 10.255.255.0/24 | CORE-SW1 .1, CORE-SW2 .2, FGT-HQ router ID .3 |
 
 ## Trunks
 
