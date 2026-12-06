@@ -128,6 +128,15 @@ FGT-BR: policy 1 LAN ↔ HQ tunnel (N-BR1-LAN, N-HQ, N-BR2 both ways), policy 2 
 
 Pre-shared keys are kept outside this repo.
 
+## Monitoring (NOC view)
+
+- A monitoring host sits in MGMT VLAN 99 at 10.10.1.180, on CORE-SW1 Gi1/2 (access, PortFast, BPDU Guard). It runs `snmp_exporter` and `blackbox_exporter` for Prometheus and Grafana outside the lab.
+- SNMPv3 read-only (authPriv, SHA/AES) on every KRL-owned device: cores, access switches, edge routers, BR2-R, BR2-SW and both FortiGates. On Cisco the group is limited by ACL `ACL-SNMP-NOC` to 10.10.1.180. On the FortiGates SNMP is allowed on FGT-HQ port2 and on FGT-BR's tunnel interface.
+- The ISPs and NAT-R are only pinged, because a customer doesn't poll its provider's routers. ISP2 is pinged on 203.0.113.10, since it doesn't advertise its EDGE-R2 link or loopback.
+- BR2-SW management: SVI Vlan10 10.30.10.2, default route to 10.30.10.1.
+- FGT-HQ group `G-INTERNAL` includes `N-INFRA` 10.255.0.0/16, so HQ traffic to links and loopbacks isn't NAT'd.
+- Dashboard: health ratios (reachability, SNMP, IPsec, BGP, OSPF, services), node grid, BGP/OSPF/HSRP/IPsec state tables, tunnel throughput, latency, FortiGate CPU/memory/sessions and per-device interface traffic and status. End-user PCs are not monitored.
+
 ## Trunks
 
 | Link | Allowed VLANs | Native |
