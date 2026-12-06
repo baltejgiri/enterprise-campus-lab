@@ -10,7 +10,7 @@ Keep the trial limits in mind: three interfaces (port1–port3), and policies an
 ---
 
 ### Step 3.1. Interfaces (3-port design)
-- [ ] In EVE-NG, move SRV-DMZ to FGT-HQ port3 (the old port4 link is gone under the licence).
+- [x] In EVE-NG, move SRV-DMZ to FGT-HQ port3 (the old port4 link is gone under the licence).
 - [ ] port1: WAN, toward the edge routers (addressed in Phase 4).
 - [x] port2: INSIDE, 10.255.10.1/30 to CORE-SW1. No VLAN interfaces for 10, 20, 30, 99 on the FortiGate.
 - [x] port3: DMZ, gateway 10.10.1.193 for 10.10.1.192/28 (SRV-DMZ).
