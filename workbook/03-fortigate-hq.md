@@ -12,11 +12,11 @@ Keep the trial limits in mind: three interfaces (port1–port3), and policies an
 ### Step 3.1. Interfaces (3-port design)
 - [ ] In EVE-NG, move SRV-DMZ to FGT-HQ port3 (the old port4 link is gone under the licence).
 - [ ] port1: WAN, toward the edge routers (addressed in Phase 4).
-- [ ] port2: INSIDE, 10.255.10.1/30 to CORE-SW1. No VLAN interfaces for 10, 20, 30, 99 on the FortiGate.
-- [ ] port3: DMZ, gateway 10.10.1.193 for 10.10.1.192/28 (SRV-DMZ).
-- [ ] An INSIDE zone holding port2, so policies don't change if a second uplink is added later.
-- [ ] Clear aliases and roles on each port (WAN, LAN, DMZ).
-- [ ] Bring up CORE-SW1 Gi0/0. CORE-SW2 Gi0/0 stays shut.
+- [x] port2: INSIDE, 10.255.10.1/30 to CORE-SW1. No VLAN interfaces for 10, 20, 30, 99 on the FortiGate.
+- [x] port3: DMZ, gateway 10.10.1.193 for 10.10.1.192/28 (SRV-DMZ).
+- [x] An INSIDE zone holding port2, so policies don't change if a second uplink is added later.
+- [x] Clear aliases and roles on each port (WAN, LAN, DMZ).
+- [x] Bring up CORE-SW1 Gi0/0. CORE-SW2 Gi0/0 stays shut.
 - [ ] Check: the FortiGate pings CORE-SW1 across the /30, and SRV-DMZ pings port3.
 
 ### Step 3.2. Admin hardening
@@ -27,14 +27,14 @@ Keep the trial limits in mind: three interfaces (port1–port3), and policies an
 - [ ] Check: login works from Client-1 and fails from PC1 (and from where does the failure show up in the logs?).
 
 ### Step 3.3. OSPF on the FortiGate
-- [ ] Router ID 10.255.255.3. Area 0 on port2, point-to-point. port3 (DMZ) passive, its subnet advertised.
-- [ ] Check: FULL neighbour with CORE-SW1. CORE-SW2 sees the FortiGate's routes through CORE-SW1 over VLAN 900.
-- [ ] Check: every HQ VLAN is in the FortiGate's routing table via port2, and both cores have a route to the DMZ.
+- [x] Router ID 10.255.255.3. Area 0 on port2, point-to-point. port3 (DMZ) passive, its subnet advertised.
+- [x] Check: FULL neighbour with CORE-SW1. CORE-SW2 sees the FortiGate's routes through CORE-SW1 over VLAN 900.
+- [x] Check: every HQ VLAN is in the FortiGate's routing table via port2, and both cores have a route to the DMZ.
 - [ ] Failover: shut CORE-SW1 Gi0/0 while PC2 (VLAN 20, gateway on CORE-SW2) pings the DMZ. What stops working, and what keeps working inside the campus? Bring it back.
 - [ ] Write down what a second uplink would add, and why the trial forces one. Sketch the shared transit VLAN alternative (both cores and the FortiGate on one segment, DR/BDR).
 - [ ] Check: no static routes for HQ on the FortiGate.
 - [ ] Check with the FortiOS routing commands: routing table, OSPF neighbours, OSPF database.
-- [ ] Advertise the DMZ subnet into OSPF and confirm the cores learn it.
+- [x] Advertise the DMZ subnet into OSPF and confirm the cores learn it.
 
 ### Step 3.4. Client-1 reaches the GUI
 - [ ] Client-1 in MGMT, gateway 10.10.1.161.
