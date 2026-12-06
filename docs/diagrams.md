@@ -68,10 +68,9 @@ flowchart TB
     EDGE1 ---|"Gi0/1"| TLAN
     EDGE2 ---|"Gi0/1"| TLAN
     TLAN ---|"port1"| FGT
-    FGT ---|"port4"| DMZ
+    FGT ---|"port3"| DMZ
 
     FGT ---|"port2 - Gi0/0<br/>10.255.10.0/30"| CORE1
-    FGT ---|"port3 - Gi0/0<br/>10.255.10.4/30"| CORE2
     CORE1 ===|"Po1 LACP<br/>Gi0/1 + Gi0/2"| CORE2
     CORE1 ---|"Gi1/1"| SRVINT
     CORE1 ---|"Gi0/3 - Gi0/0"| ACC1
@@ -98,8 +97,8 @@ flowchart TB
 ```
 
 **Cabling notes**
-- FGT-HQ has a routed uplink to each core (port2 to CORE-SW1, port3 to CORE-SW2). OSPF load-shares across both.
-- SRV-DMZ is on FGT-HQ port4. This matches the EVE-NG cabling as it is.
+- FGT-HQ has one routed uplink, port2 to CORE-SW1. The trial licence allows three ports, so CORE-SW2 Gi0/0 stays shut and CORE-SW2 reaches the FortiGate through VLAN 900.
+- SRV-DMZ is on FGT-HQ port3.
 
 ## 2. HQ Layer 2: VLANs, trunks, MST, HSRP
 
@@ -141,7 +140,7 @@ flowchart TB
 | 30 SERVERS | 10.10.1.128/27 | 10.10.1.129 |
 | 99 MGMT | 10.10.1.160/27 | 10.10.1.161 |
 | 900 CORE-TRANSIT | 10.255.10.8/30 | routed, cores only |
-| FGT uplinks | 10.255.10.0/30, 10.255.10.4/30 | routed, one per core |
+| FGT uplink | 10.255.10.0/30 | routed, FGT port2 to CORE-SW1 (10.255.10.4/30 reserved) |
 
 ## 3. Layer 3: routing domains
 
@@ -178,7 +177,6 @@ flowchart LR
     EDGE1 --- FGT
     EDGE2 --- FGT
     FGT ---|"10.255.10.0/30"| CORE1
-    FGT ---|"10.255.10.4/30"| CORE2
     CORE1 ---|"VLAN 900"| CORE2
     FGTBR -. "IPsec + OSPF" .- FGT
     BR2R -. "GRE/IPsec + EIGRP<br/>redistributed at EDGE-R1" .- EDGE1

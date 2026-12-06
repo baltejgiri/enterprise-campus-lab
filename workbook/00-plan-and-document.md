@@ -62,7 +62,7 @@ Rule: take today's host count, add 30–50% for growth, round up to a power of t
 
 ### Step 0.7. FortiGate licence check
 - [x] Start FGT-HQ and read its licence with the VM licence debug command (2026-12-04: EVAL, 1 CPU, 2048 MB, 2 VDOMs).
-- [x] Interface test: port1–port5 all took addresses with no licence error, so the 4-port design (port1 WAN, port2 CORE-SW1, port3 CORE-SW2, port4 DMZ) fits.
+- [x] Interface test: with the licence valid, only port1–port3 exist. The design uses three ports: port1 WAN, port2 CORE-SW1, port3 DMZ.
 - [ ] Test the policy cap: create test policies until one is refused (or you reach 5), then delete them.
 - [ ] Test the route cap the same way with static routes.
 - [ ] Remove the default `fortilink` interface or note that 10.255.1.0/24 is taken.

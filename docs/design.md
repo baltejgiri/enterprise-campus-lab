@@ -13,7 +13,7 @@ KRL is a fictional logistics company with a headquarters and two branches. Every
 | Internet | eBGP from two edge routers to two ISPs | ENCOR BGP path selection |
 | Branch 1 | FortiGate route-based IPsec, behind carrier NAT (NAT-T) | FCP IPsec and NOC tunnel troubleshooting |
 | Branch 2 | Cisco GRE over IPsec, EIGRP, redistribution, VRF-lite | ENCOR virtualization, EIGRP, redistribution |
-| FortiGate uplinks | Two routed /30s, one to each core, OSPF equal-cost paths | No single core or cable takes HQ off the internet |
+| FortiGate uplink | One routed /30 to CORE-SW1. CORE-SW2 reaches the FortiGate through OSPF over VLAN 900 | The trial allows three FortiGate ports. There's only one FortiGate (no HA on the trial), so it's the single point of failure either way |
 | FortiGate licence | Free permanent trial, design kept within its limits | No cost |
 | Services | One Linux server (SRV-INT): DHCP, RADIUS/TACACS+, syslog, NetFlow collector, TFTP backups | One realistic server instead of many nodes |
 | Admin host | Client-1 in the MGMT VLAN: browser, SSH, Python, Ansible | Management only from MGMT |
@@ -23,9 +23,11 @@ KRL is a fictional logistics company with a headquarters and two branches. Every
 
 The permanent trial gives 1 vCPU, 2 GB RAM, low encryption and no FortiGuard updates. One trial per FortiCare account. Fortinet's documentation also mentions caps of about 3 interfaces, 3 policies and 3 routes.
 
-**Tested 2026-12-04 on FGT-HQ:** the licence shows model EVAL, 1 CPU, 2048 MB, 2 VDOMs. Five ports (port1–port5) took IP addresses with no licence error, so **interfaces are not capped at 3** on this build. Policy and route caps are still untested.
+**Tested on FGT-HQ (FortiOS 7.6.8):** the licence shows model EVAL, 1 CPU, 2048 MB, 2 VDOMs. Once the licence is valid, **only port1–port3 exist**. An earlier test that addressed five ports ran before the cap was enforced. Policy and route caps are still untested.
 
-- **FGT-HQ uses four ports:** port1 WAN (Transit-LAN to the edge routers), port2 INSIDE-A (/30 to CORE-SW1), port3 INSIDE-B (/30 to CORE-SW2), port4 DMZ (SRV-DMZ). OSPF gives two equal-cost paths into the campus.
+- **FGT-HQ uses three ports:** port1 WAN (Transit-LAN to the edge routers), port2 INSIDE (/30 to CORE-SW1), port3 DMZ (SRV-DMZ). CORE-SW2 Gi0/0 stays shut, its /30 reserved.
+- If CORE-SW1 or the port2 link fails, the campus keeps working inside (HSRP and MST move to CORE-SW2) but loses internet, DMZ and VPN. A later exercise: replace the /30 with a shared transit VLAN that both cores join.
+- Activating the licence needs internet from a FortiGate port. With three ports, connect one temporarily to a network with internet access, activate, then put it back. Set plain DNS (8.8.8.8) if the licence daemon can't resolve Fortinet's servers.
 - The default `fortilink` interface uses 10.255.1.1/24, inside the infrastructure block. Delete it or never allocate 10.255.1.0/24.
 - Routes come from OSPF and BGP, not static routes.
 - Policies are budgeted per phase. One policy can list several source and destination interfaces. When a later phase needs a slot, retire an earlier test policy and write down what you removed.
@@ -51,7 +53,7 @@ The permanent trial gives 1 vCPU, 2 GB RAM, low encryption and no FortiGuard upd
 | 20 | STAFF | 10.10.1.0/25 | .1 | .2 | .3 | CORE-SW2 (MST 2) |
 | 30 | SERVERS | 10.10.1.128/27 | .129 | .130 | .131 | CORE-SW2 (MST 2) |
 | 99 | MGMT | 10.10.1.160/27 | .161 | .162 | .163 | CORE-SW1 (MST 1) |
-| 40 | DMZ | 10.10.1.192/28 | on FGT-HQ port4 (.193) | – | – | – |
+| 40 | DMZ | 10.10.1.192/28 | on FGT-HQ port3 (.193) | – | – | – |
 | 900 | CORE-TRANSIT | 10.255.10.8/30 | – | .9 | .10 | cores only |
 | 998 | PARKING | none | – | – | – | unused ports |
 | 999 | NATIVE | none | – | – | – | trunk native VLAN, carries nothing |
@@ -64,7 +66,7 @@ DHCP pools: USERS 10.10.0.50–250, STAFF 10.10.1.20–120.
 | Link | Subnet | Addresses |
 |---|---|---|
 | FGT-HQ port2 ↔ CORE-SW1 Gi0/0 | 10.255.10.0/30 | FGT .1, CORE-SW1 .2 |
-| FGT-HQ port3 ↔ CORE-SW2 Gi0/0 | 10.255.10.4/30 | FGT .5, CORE-SW2 .6 |
+| CORE-SW2 Gi0/0 (parked) | 10.255.10.4/30 | reserved, CORE-SW2 .6, interface shut |
 | CORE-SW1 ↔ CORE-SW2 (VLAN 900 over Po1) | 10.255.10.8/30 | CORE-SW1 .9, CORE-SW2 .10 |
 | Transit-LAN (FGT-HQ port1, EDGE-R1, EDGE-R2) | a /29 you choose from 10.255.0.0/16 | |
 | Edge routers ↔ ISPs | /30s from the documentation ranges | |
