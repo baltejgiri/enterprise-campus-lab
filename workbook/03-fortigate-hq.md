@@ -17,7 +17,7 @@ Keep the trial limits in mind: three interfaces (port1–port3), and policies an
 - [x] An INSIDE zone holding port2, so policies don't change if a second uplink is added later.
 - [x] Clear aliases and roles on each port (WAN, LAN, DMZ).
 - [x] Bring up CORE-SW1 Gi0/0. CORE-SW2 Gi0/0 stays shut.
-- [ ] Check: the FortiGate pings CORE-SW1 across the /30, and SRV-DMZ pings port3.
+- [x] Check: the FortiGate pings CORE-SW1 across the /30, and SRV-DMZ pings port3.
 
 ### Step 3.2. Admin hardening
 - [ ] Admin access (HTTPS, SSH, ping) on port2 only. Ping only on port3. Nothing on port1.
