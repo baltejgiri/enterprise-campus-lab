@@ -4,30 +4,30 @@
 **Fortinet FCP:** routing (OSPF, BGP), SNAT with IP pools, VIPs
 **Devices:** EDGE-R1, EDGE-R2, ISP1, ISP2, INET-SRV, REMOTE-PC, FGT-HQ
 
-Status: minimal edge built 2026-12-06 (FGT-HQ ↔ EDGE-R1 ↔ ISP1, eBGP, default into OSPF, outbound PAT). EDGE-R2, ISP2, iBGP and path selection come later.
+Status (2026-12-06): built and tested end to end. Both edge routers, both ISPs, eBGP and iBGP, conditional default into OSPF, central NAT PAT, VIP to SRV-DMZ. Path selection, IP SLA, multi-area OSPF and PBR are still open.
 
 ---
 
 ### Step 4.1. Transit-LAN
-- [ ] Address FGT-HQ port1, EDGE-R1 and EDGE-R2 from your /29.
-- [ ] Check: all three ping each other.
+- [x] Address FGT-HQ port1, EDGE-R1 and EDGE-R2 from your /29.
+- [x] Check: all three ping each other.
 
 ### Step 4.2. OSPF on the Transit-LAN
-- [ ] Area 0 on the Transit-LAN and the edge routers' loopbacks. Loopbacks as router IDs.
+- [x] Area 0 on the Transit-LAN and the edge routers' loopbacks. Loopbacks as router IDs.
 - [ ] Choose the DR and BDR on purpose. Should the FortiGate be DR on a shared segment? Write down why or why not.
 - [ ] Check: FULL with the right roles (FULL/DR, FULL/BDR, 2WAY/DROTHER where expected).
 
 ### Step 4.3. The simulated internet
-- [ ] ISP1 and ISP2: each its own AS, a link to each other, INET-SRV and REMOTE-PC behind them. Give INET-SRV a "public" address from the documentation ranges.
+- [x] ISP1 and ISP2: each its own AS, a link to each other, INET-SRV and REMOTE-PC behind them. Give INET-SRV a "public" address from the documentation ranges.
 - [ ] Check: ISP1 and ISP2 exchange routes over eBGP.
 
 ### Step 4.4. eBGP to the ISPs
-- [ ] EDGE-R1 ↔ ISP1 and EDGE-R2 ↔ ISP2 on /30s from the documentation ranges.
-- [ ] HQ uses its own private AS. eBGP to each ISP from the directly connected address.
-- [ ] Advertise only HQ's public block (pick a /28 or /27 from the documentation range for NAT and the VIP).
+- [x] EDGE-R1 ↔ ISP1 and EDGE-R2 ↔ ISP2 on /30s from the documentation ranges.
+- [x] HQ uses its own private AS. eBGP to each ISP from the directly connected address.
+- [x] Advertise only HQ's public block (pick a /28 or /27 from the documentation range for NAT and the VIP).
 - [ ] Inbound filtering: accept only a default route, or the full table plus a default. Outbound filtering: only your public block (prevent becoming a transit AS).
-- [ ] iBGP between EDGE-R1 and EDGE-R2 (loopback to loopback, next-hop-self). Write down why it's needed.
-- [ ] Check: sessions Established, prefixes received and advertised are exactly what you planned.
+- [x] iBGP between EDGE-R1 and EDGE-R2 (loopback to loopback, next-hop-self). Write down why it's needed.
+- [x] Check: sessions Established, prefixes received and advertised are exactly what you planned.
 
 ### Step 4.5. BGP path selection
 - [ ] Outbound: ISP1 primary with local preference on EDGE-R1.
@@ -46,9 +46,9 @@ Status: minimal edge built 2026-12-06 (FGT-HQ ↔ EDGE-R1 ↔ ISP1, eBGP, defaul
 - [ ] Check: PC1 reaches INET-SRV. The session table shows the source NAT. The log shows the translation.
 
 ### Step 4.8. Publish SRV-DMZ (VIP)
-- [ ] A VIP mapping a public address from your block to SRV-DMZ, only the service port it offers.
-- [ ] Policy WAN → DMZ with the VIP as destination.
-- [ ] Make sure the edge routers and ISPs can route the VIP address back to the FortiGate.
+- [x] A VIP mapping a public address from your block to SRV-DMZ, only the service port it offers.
+- [x] Policy WAN → DMZ with the VIP as destination.
+- [x] Make sure the edge routers and ISPs can route the VIP address back to the FortiGate.
 - [ ] Check: REMOTE-PC reaches the DMZ service on the public address. Debug flow shows the DNAT. Nothing else on SRV-DMZ is reachable.
 - [ ] Explore: hairpin. Can PC1 reach the DMZ service on its public address? What does it take?
 
