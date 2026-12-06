@@ -52,12 +52,12 @@ Keep the trial limits in mind: three interfaces (port1–port3), and policies an
 - [x] INSIDE → DMZ: only the services you named.
 - [ ] DMZ → INSIDE: nothing (implicit deny).
 - [x] Log all sessions on every policy you create.
-- [ ] Check: every allowed and denied pair shows in the forward-traffic log.
+- [x] Check: every allowed and denied pair shows in the forward-traffic log.
 - [ ] Note: PC1 → SRV-INT never reaches the FortiGate now. Prove it with debug flow while PC1 pings SRV-INT. That's the trade-off of gateways on the core.
 
 ### Step 3.7. Troubleshooting toolkit (NOC skills)
 Do each of these on purpose, and save the output in your journal.
-- [ ] Debug flow: trace an allowed and a denied flow. Find the policy ID that matched (or "denied by forward policy check").
+- [x] Debug flow: trace an allowed and a denied flow. Find the policy ID that matched (or "denied by forward policy check").
 - [ ] Packet sniffer: capture PC1 → SRV-DMZ at verbosity 4 on both ports. See the packet enter one interface and leave the other.
 - [ ] Session table: filter for PC1's session. Read the fields: proto state, policy ID, NAT, expiry, interfaces.
 - [ ] Clear one session and watch the effect.
