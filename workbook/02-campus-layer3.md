@@ -48,9 +48,11 @@
 - [ ] Check: test allowed and denied pairs and watch the ACL hit counters.
 
 ### Step 2.7. DHCP relay
-- [ ] SRV-INT (Linux) as the DHCP server: pools for USERS and STAFF, HSRP virtual IP as the default router. Write down why a central server beats pools on the cores.
-- [ ] Relay (helper address) on the VLAN 10 and 20 SVIs on **both** cores.
-- [ ] Check: PC1–PC4 get addresses from the right subnet with the virtual IP as their gateway.
+- [x] SRV-INT (Linux) as the DHCP server: pools for USERS and STAFF, HSRP virtual IP as the default router.
+- [ ] Write down why a central server beats pools on the cores.
+- [x] Relay (helper address) on the VLAN 10 and 20 SVIs on **both** cores.
+- [x] Check: PC1–PC4 get addresses from the right subnet with the virtual IP as their gateway.
+- Note: the lab's Ubuntu image is the desktop build. For a telnet (serial) console, give the server nodes a copy with `console=ttyS0` on the kernel line, a serial getty and `multi-user.target` as the default, and set the node's console to telnet.
 - [ ] Explore: with two relays, how many DISCOVERs reach the server? How does the server pick the subnet (giaddr)?
 
 ### Step 2.8. IPv6 (dual stack)
