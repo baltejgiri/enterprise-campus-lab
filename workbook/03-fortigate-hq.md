@@ -43,15 +43,15 @@ Keep the trial limits in mind: three interfaces (port1–port3), and policies an
 - [ ] Check: the same tests fail from PC1.
 
 ### Step 3.5. Objects
-- [ ] An address object per HQ subnet, plus one for the HQ /16 and one for SRV-DMZ.
-- [ ] Address groups where they save policy entries.
-- [ ] Service objects and groups for what the DMZ server offers.
+- [x] An address object per HQ subnet, plus one for the HQ /16 and one for SRV-DMZ.
+- [x] Address groups where they save policy entries.
+- [x] Service objects and groups for what the DMZ server offers.
 
 ### Step 3.6. Policies (north-south)
 - [ ] Budget check: list every policy you'll need through Phase 5 and the slot each takes.
-- [ ] INSIDE → DMZ: only the services you named.
+- [x] INSIDE → DMZ: only the services you named.
 - [ ] DMZ → INSIDE: nothing (implicit deny).
-- [ ] Log all sessions on every policy you create.
+- [x] Log all sessions on every policy you create.
 - [ ] Check: every allowed and denied pair shows in the forward-traffic log.
 - [ ] Note: PC1 → SRV-INT never reaches the FortiGate now. Prove it with debug flow while PC1 pings SRV-INT. That's the trade-off of gateways on the core.
 
