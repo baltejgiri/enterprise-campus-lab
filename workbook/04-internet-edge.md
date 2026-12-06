@@ -4,6 +4,8 @@
 **Fortinet FCP:** routing (OSPF, BGP), SNAT with IP pools, VIPs
 **Devices:** EDGE-R1, EDGE-R2, ISP1, ISP2, INET-SRV, REMOTE-PC, FGT-HQ
 
+Status: minimal edge built 2026-12-06 (FGT-HQ ↔ EDGE-R1 ↔ ISP1, eBGP, default into OSPF, outbound PAT). EDGE-R2, ISP2, iBGP and path selection come later.
+
 ---
 
 ### Step 4.1. Transit-LAN
@@ -35,11 +37,11 @@
 - [ ] Break it: wrong neighbour AS, wrong update source, missing route for a network statement. Note each state (Idle, Active, OpenSent) and the log.
 
 ### Step 4.6. Default route into OSPF
-- [ ] EDGE-R1 and EDGE-R2 originate a default into OSPF, only while they have a BGP default (conditional).
-- [ ] Check: the default reaches the FortiGate and then the cores. The cores' default points at the FortiGate.
+- [x] EDGE-R1 and EDGE-R2 originate a default into OSPF, only while they have a BGP default (conditional).
+- [x] Check: the default reaches the FortiGate and then the cores. The cores' default points at the FortiGate.
 
 ### Step 4.7. Outbound NAT on the FortiGate
-- [ ] Policy INSIDE → WAN: USERS, STAFF and MGMT subnets out, with NAT and logging.
+- [x] Policy INSIDE → WAN: USERS, STAFF and MGMT subnets out, with NAT and logging.
 - [ ] Try both NAT types: interface address, then an IP pool from your public block (overload).
 - [ ] Check: PC1 reaches INET-SRV. The session table shows the source NAT. The log shows the translation.
 

@@ -68,9 +68,23 @@ DHCP pools: USERS 10.10.0.50–250, STAFF 10.10.1.20–120.
 | FGT-HQ port2 ↔ CORE-SW1 Gi0/0 | 10.255.10.0/30 | FGT .1, CORE-SW1 .2 |
 | CORE-SW2 Gi0/0 (parked) | 10.255.10.4/30 | reserved, CORE-SW2 .6, interface shut |
 | CORE-SW1 ↔ CORE-SW2 (VLAN 900 over Po1) | 10.255.10.8/30 | CORE-SW1 .9, CORE-SW2 .10 |
-| Transit-LAN (FGT-HQ port1, EDGE-R1, EDGE-R2) | a /29 you choose from 10.255.0.0/16 | |
-| Edge routers ↔ ISPs | /30s from the documentation ranges | |
-| Loopbacks | /32s from 10.255.255.0/24 | CORE-SW1 .1, CORE-SW2 .2, FGT-HQ router ID .3 |
+| Transit-LAN (FGT-HQ port1, EDGE-R1, EDGE-R2) | 10.255.20.0/29 | FGT .1, EDGE-R1 .2, EDGE-R2 .3 |
+| EDGE-R1 ↔ ISP1 | 203.0.113.0/30 | ISP1 .1, EDGE-R1 .2 |
+| EDGE-R2 ↔ ISP2 | 203.0.113.4/30 (planned) | ISP2 .5, EDGE-R2 .6 |
+| Loopbacks | /32s from 10.255.255.0/24 | CORE-SW1 .1, CORE-SW2 .2, FGT-HQ router ID .3, EDGE-R1 .11, EDGE-R2 .12 |
+
+### Internet side
+
+| Item | Value |
+|---|---|
+| HQ AS | 65010 (private) |
+| ISP1 / ISP2 AS | 64501 / 64502 (documentation range) |
+| HQ public block | 198.51.100.16/28, advertised by the edge routers, static route to FGT-HQ |
+| Outbound NAT | IP pool `POOL-HQ-PAT` 198.51.100.17 (overload) |
+| Internet-LAN (ISP1 Gi0/2) | 203.0.113.64/27: ISP1 .65, INET-SRV .66, REMOTE-PC .67 |
+| Simulated internet host | 8.8.8.8 as a loopback on ISP1 (test target only) |
+| eBGP filtering | In: default route only. Out: only 198.51.100.16/28 |
+| Default into OSPF | EDGE routers, `default-information originate` (only while the BGP default exists) |
 
 ## Trunks
 
